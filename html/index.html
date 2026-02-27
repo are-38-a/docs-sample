@@ -1,0 +1,1750 @@
+    <!DOCTYPE html>
+    <html lang="ja">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ArcFlow Documentation</title>
+    <style>
+:root {
+  --bg: #0d1117;
+  --bg-surface: #161b22;
+  --bg-surface2: #1c2333;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --accent: #6C5CE7;
+  --accent2: #00B894;
+  --blue: #58a6ff;
+  --yellow: #d29922;
+  --red: #f85149;
+  --green: #3fb950;
+  --border: #30363d;
+  --code-bg: #1a1f2b;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ---- Nav ---- */
+#topnav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px; height: 56px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
+}
+.nav-brand {
+  font-weight: 700; font-size: 18px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-link {
+  padding: 6px 14px; border-radius: 6px;
+  font-size: 14px; color: var(--text-muted); text-decoration: none;
+  transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.nav-link:hover { background: var(--bg-surface2); color: var(--text); }
+
+/* ---- Main ---- */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+section + hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 56px 0;
+}
+
+/* ---- Typography ---- */
+h1 { font-size: 2em; margin: 0.4em 0; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+h2 { font-size: 1.5em; margin: 1.4em 0 0.6em; border-bottom: 1px solid var(--border); padding-bottom: 0.25em; }
+h3 { font-size: 1.25em; margin: 1.2em 0 0.5em; }
+h4 { font-size: 1em; margin: 1em 0 0.4em; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Code ---- */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg) !important;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.55;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+.highlight pre { margin: 0; }
+
+/* ---- Tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.92em;
+}
+th, td {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+}
+th {
+  background: var(--bg-surface);
+  font-weight: 600;
+}
+tr:nth-child(even) td { background: var(--bg-surface); }
+
+/* ---- Alerts ---- */
+.alert {
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 1em 0;
+  border-left: 4px solid;
+}
+.alert p { margin: 0.4em 0; }
+.alert-title { font-weight: 700; display: block; margin-bottom: 4px; }
+.alert-info    { background: #0d1f3c; border-color: var(--blue); }
+.alert-tip     { background: #0d2818; border-color: var(--green); }
+.alert-important { background: #1a1530; border-color: var(--accent); }
+.alert-warning { background: #2a1e00; border-color: var(--yellow); }
+.alert-caution { background: #2a0d0d; border-color: var(--red); }
+
+/* ---- Details ---- */
+details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 1em 0;
+  padding: 0;
+}
+details > summary {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--bg-surface);
+  border-radius: 8px;
+}
+details[open] > summary { border-radius: 8px 8px 0 0; border-bottom: 1px solid var(--border); }
+details > *:not(summary) { padding: 0 16px; }
+
+/* ---- Images / badges ---- */
+img { max-width: 100%; height: auto; }
+p > img[alt="Version"], p > img[alt="License"], p > img[alt="Build"], p > img[alt="Coverage"] {
+  display: inline-block; vertical-align: middle; height: 22px;
+}
+
+/* ---- Task lists ---- */
+.task-list-item { list-style: none; margin-left: -1.5em; }
+.task-list-item input[type="checkbox"] {
+  margin-right: 6px; accent-color: var(--accent);
+}
+
+/* ---- Blockquote ---- */
+blockquote {
+  border-left: 3px solid var(--border);
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  color: var(--text-muted);
+}
+
+/* ---- Mermaid ---- */
+pre.mermaid {
+  background: transparent !important;
+  border: 1px solid var(--border);
+  text-align: center;
+  padding: 20px;
+}
+
+/* ---- Footer ---- */
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: var(--text-muted);
+  font-size: 0.85em;
+  border-top: 1px solid var(--border);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  main { padding: 24px 16px 60px; }
+  h1 { font-size: 1.6em; }
+  table { font-size: 0.82em; }
+  th, td { padding: 6px 8px; }
+}
+</style>
+    </head>
+    <body>
+    <nav id="topnav">
+      <span class="nav-brand">⚡ ArcFlow</span>
+      <div class="nav-links"><a href="#readme" class="nav-link">Overview</a><a href="#installation" class="nav-link">Install</a><a href="#getting-started" class="nav-link">Getting Started</a><a href="#configuration" class="nav-link">Config</a><a href="#api-reference" class="nav-link">API</a><a href="#faq" class="nav-link">FAQ</a></div>
+    </nav>
+    <main>
+    <section id="readme">
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="ArcFlow Logo" width="280">
+</p>
+
+<h3 align="center">ワークフローを、コードで定義する。</h3>
+
+<p align="center">
+  <a href="#"><img src="https://img.shields.io/badge/version-2.4.0-6C5CE7?style=flat-square" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/license-Apache_2.0-00B894?style=flat-square" alt="License"></a>
+  <a href="#"><img src="https://img.shields.io/badge/build-passing-27c93f?style=flat-square" alt="Build"></a>
+  <a href="#"><img src="https://img.shields.io/badge/coverage-94%25-58a6ff?style=flat-square" alt="Coverage"></a>
+</p>
+
+<p align="center">
+  <a href="docs/installation.md">インストール</a> ·
+  <a href="docs/getting-started.md">はじめに</a> ·
+  <a href="docs/configuration.md">設定リファレンス</a> ·
+  <a href="docs/api-reference.md">API</a> ·
+  <a href="docs/faq.md">FAQ</a>
+</p>
+
+<hr />
+<h2 id="arcflow">ArcFlow とは</h2>
+<p><strong>ArcFlow</strong> は、データパイプラインやデプロイ、定期バッチなどのワークフローを <strong>YAML + CLI</strong> で定義・実行・監視できるオープンソースの自動化プラットフォームです。</p>
+<p align="center">
+  <img src="docs/assets/screenshot-dashboard.svg" alt="ArcFlow Dashboard" width="600">
+</p>
+
+<h3 id="_1">主な特徴</h3>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>YAML ワークフロー定義</strong></td>
+<td>宣言的にステップ・依存関係・リトライ戦略を記述</td>
+</tr>
+<tr>
+<td><strong>40+ ビルトインコネクタ</strong></td>
+<td>PostgreSQL, Redis, S3, Slack, GitHub Actions 等</td>
+</tr>
+<tr>
+<td><strong>並列実行エンジン</strong></td>
+<td>DAG ベースのスケジューリングで最大並列度を自動計算</td>
+</tr>
+<tr>
+<td><strong>Web ダッシュボード</strong></td>
+<td>リアルタイムログ・実行履歴・メトリクスを可視化</td>
+</tr>
+<tr>
+<td><strong>プラグインシステム</strong></td>
+<td>Python / TypeScript でカスタムステップを作成可能</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">アーキテクチャ</h3>
+<pre class="mermaid">
+graph LR
+    subgraph Client
+        CLI[ArcFlow CLI]
+        UI[Web Dashboard]
+    end
+    subgraph Core
+        API[API Server]
+        SCH[Scheduler]
+        EXE[Execution Engine]
+    end
+    subgraph Storage
+        DB[(PostgreSQL)]
+        Q[(Redis Queue)]
+        FS[(Artifact Store)]
+    end
+
+    CLI --> API
+    UI --> API
+    API --> SCH
+    SCH --> Q
+    Q --> EXE
+    EXE --> DB
+    EXE --> FS
+    API --> DB
+
+    style CLI fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style UI fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style API fill:#00B894,stroke:#00B894,color:#fff
+    style SCH fill:#00B894,stroke:#00B894,color:#fff
+    style EXE fill:#00B894,stroke:#00B894,color:#fff
+    style DB fill:#0984e3,stroke:#0984e3,color:#fff
+    style Q fill:#0984e3,stroke:#0984e3,color:#fff
+    style FS fill:#0984e3,stroke:#0984e3,color:#fff
+</pre>
+
+<h2 id="_3">クイックスタート</h2>
+<h3 id="1">1. インストール</h3>
+<pre class="highlight"><code class="language-bash"># Homebrew (macOS / Linux)
+brew install arcflow/tap/arcflow
+
+# npm
+npm install -g @arcflow/cli
+
+# Docker
+docker pull ghcr.io/arcflow/arcflow:latest</code></pre>
+<div class="alert alert-tip"><span class="alert-title">💡 Tip</span>
+
+詳しいインストール手順は [インストールガイド](#installation) を参照してください。
+</div>
+
+<h3 id="2">2. プロジェクトを初期化</h3>
+<pre class="highlight"><code class="language-bash">arcflow init my-project
+cd my-project</code></pre>
+<h3 id="3">3. ワークフローを定義</h3>
+<p><code>workflows/hello.yml</code> が自動生成されます:</p>
+<pre class="highlight"><code class="language-yaml">name: hello-world
+description: はじめてのワークフロー
+
+steps:
+  - id: greet
+    run: echo "Hello from ArcFlow!"
+
+  - id: timestamp
+    run: date -u "+%Y-%m-%d %H:%M:%S UTC"
+    depends_on: [greet]</code></pre>
+<h3 id="4">4. 実行</h3>
+<pre class="highlight"><code class="language-bash">arcflow run hello-world</code></pre>
+<pre class="highlight"><code>✓ Step greet completed (0.2s)
+✓ Step timestamp completed (0.1s)
+
+Workflow hello-world completed successfully in 0.3s</code></pre>
+<div class="alert alert-info"><span class="alert-title">ℹ️ Note</span>
+
+より実践的な例は [はじめにガイド](#getting-started) で解説しています。
+</div>
+
+<h2 id="_4">ドキュメント</h2>
+<table>
+<thead>
+<tr>
+<th>ドキュメント</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#installation">インストールガイド</a></td>
+<td>各 OS・環境ごとのインストール方法、システム要件</td>
+</tr>
+<tr>
+<td><a href="#getting-started">はじめに</a></td>
+<td>チュートリアル形式で基本的な使い方を学ぶ</td>
+</tr>
+<tr>
+<td><a href="#configuration">設定リファレンス</a></td>
+<td><code>arcflow.config.yml</code> の全設定項目を網羅</td>
+</tr>
+<tr>
+<td><a href="#api-reference">API リファレンス</a></td>
+<td>REST API のエンドポイント一覧と使用例</td>
+</tr>
+<tr>
+<td><a href="#faq">FAQ</a></td>
+<td>よくある質問とトラブルシューティング</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">コントリビュート</h2>
+<p>コントリビュートを歓迎します! 詳しくは <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> をお読みください。</p>
+<pre class="highlight"><code class="language-bash"># 開発環境のセットアップ
+git clone https://github.com/arcflow/arcflow.git
+cd arcflow
+make dev-setup
+make test</code></pre>
+<h2 id="_6">ライセンス</h2>
+<p>ArcFlow は <a href="LICENSE">Apache License 2.0</a> の下で公開されています。</p>
+<hr />
+<p align="center">
+  Made with ☕ by the ArcFlow Team
+</p>
+</section>
+<hr>
+<section id="installation">
+<h1 id="_1">インストールガイド</h1>
+<h2 id="_2">目次</h2>
+<ul>
+<li><a href="#システム要件">システム要件</a></li>
+<li><a href="#インストール方法">インストール方法</a></li>
+<li><a href="#homebrew-推奨">Homebrew (推奨)</a></li>
+<li><a href="#npm">npm</a></li>
+<li><a href="#docker">Docker</a></li>
+<li><a href="#手動インストール">手動インストール</a></li>
+<li><a href="#インストールの確認">インストールの確認</a></li>
+<li><a href="#アップグレード">アップグレード</a></li>
+<li><a href="#アンインストール">アンインストール</a></li>
+</ul>
+<hr />
+<h2 id="_3">システム要件</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>最小要件</th>
+<th>推奨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>macOS 12+, Ubuntu 20.04+, Windows 10+ (WSL2)</td>
+<td>macOS 14+, Ubuntu 22.04+</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>2 コア</td>
+<td>4 コア以上</td>
+</tr>
+<tr>
+<td>メモリ</td>
+<td>2 GB</td>
+<td>8 GB 以上</td>
+</tr>
+<tr>
+<td>ディスク</td>
+<td>500 MB</td>
+<td>2 GB 以上</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>v18.0.0+</td>
+<td>v20 LTS</td>
+</tr>
+<tr>
+<td>Docker ※</td>
+<td>20.10+</td>
+<td>24.0+</td>
+</tr>
+</tbody>
+</table>
+<div class="alert alert-info"><span class="alert-title">ℹ️ Note</span>
+
+※ Docker は `arcflow server` コマンドを使用する場合にのみ必要です。CLI 単体利用では不要です。
+</div>
+
+<h2 id="_4">インストール方法</h2>
+<h3 id="homebrew">Homebrew (推奨)</h3>
+<p>macOS と Linux で利用できます。</p>
+<pre class="highlight"><code class="language-bash"># tap を追加
+brew tap arcflow/tap
+
+# インストール
+brew install arcflow</code></pre>
+<h3 id="npm">npm</h3>
+<p>Node.js がインストールされている環境で利用できます。</p>
+<pre class="highlight"><code class="language-bash">npm install -g @arcflow/cli</code></pre>
+<div class="alert alert-warning"><span class="alert-title">⚠️ Warning</span>
+
+グローバルインストール時に `EACCES` エラーが発生する場合は、npm の[パーミッション設定](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally)を確認してください。`sudo` での実行は推奨しません。
+</div>
+
+<h3 id="docker">Docker</h3>
+<pre class="highlight"><code class="language-bash">docker pull ghcr.io/arcflow/arcflow:latest</code></pre>
+<p>Docker 経由で CLI を使用する場合:</p>
+<pre class="highlight"><code class="language-bash"># エイリアスを設定しておくと便利です
+alias arcflow='docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/arcflow/arcflow:latest'</code></pre>
+<h3 id="_5">手動インストール</h3>
+<p>GitHub Releases からバイナリを直接ダウンロードできます。</p>
+<pre class="highlight"><code class="language-bash"># Linux (x86_64)
+curl -fsSL https://github.com/arcflow/arcflow/releases/latest/download/arcflow-linux-x64.tar.gz \
+  | tar xz -C /usr/local/bin
+
+# macOS (Apple Silicon)
+curl -fsSL https://github.com/arcflow/arcflow/releases/latest/download/arcflow-darwin-arm64.tar.gz \
+  | tar xz -C /usr/local/bin</code></pre>
+<details>
+<summary>対応するアーキテクチャ一覧</summary>
+
+| OS | アーキテクチャ | ファイル名 |
+|---|---|---|
+| Linux | x86_64 | `arcflow-linux-x64.tar.gz` |
+| Linux | aarch64 | `arcflow-linux-arm64.tar.gz` |
+| macOS | Intel | `arcflow-darwin-x64.tar.gz` |
+| macOS | Apple Silicon | `arcflow-darwin-arm64.tar.gz` |
+| Windows | x86_64 | `arcflow-windows-x64.zip` |
+
+</details>
+
+<h2 id="_6">インストールの確認</h2>
+<pre class="highlight"><code class="language-bash">arcflow --version</code></pre>
+<pre class="highlight"><code>arcflow v2.4.0 (build 20260215)</code></pre>
+<p>ヘルスチェック:</p>
+<pre class="highlight"><code class="language-bash">arcflow doctor</code></pre>
+<pre class="highlight"><code>ArcFlow Doctor
+──────────────────────────────────
+✓ CLI binary         v2.4.0
+✓ Node.js            v20.11.0
+✓ Docker             v24.0.7
+✓ Config file        ~/.arcflow/config.yml
+✗ Server connection  Not running (optional)
+──────────────────────────────────
+4/5 checks passed</code></pre>
+<div class="alert alert-tip"><span class="alert-title">💡 Tip</span>
+
+`Server connection` は `arcflow server start` で起動できます。CLI 単体での利用には影響しません。
+</div>
+
+<h2 id="_7">アップグレード</h2>
+<pre class="highlight"><code class="language-bash"># Homebrew
+brew upgrade arcflow
+
+# npm
+npm update -g @arcflow/cli
+
+# Docker
+docker pull ghcr.io/arcflow/arcflow:latest</code></pre>
+<h3 id="_8">バージョン間の互換性</h3>
+<pre class="mermaid">
+graph LR
+    V1["v1.x"] -->|"設定ファイル互換"| V2["v2.x"]
+    V2 -->|"自動マイグレーション"| V24["v2.4"]
+
+    style V1 fill:#636e72,stroke:#636e72,color:#fff
+    style V2 fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style V24 fill:#00B894,stroke:#00B894,color:#fff
+</pre>
+
+<div class="alert alert-important"><span class="alert-title">📌 Important</span>
+
+v1.x から v2.x への移行には設定ファイルの書き換えが必要です。`arcflow migrate` コマンドで自動変換できます。
+</div>
+
+<h2 id="_9">アンインストール</h2>
+<pre class="highlight"><code class="language-bash"># Homebrew
+brew uninstall arcflow
+
+# npm
+npm uninstall -g @arcflow/cli
+
+# 設定ファイル・データの削除 (任意)
+rm -rf ~/.arcflow</code></pre>
+</section>
+<hr>
+<section id="getting-started">
+<h1 id="_1">はじめに</h1>
+<h2 id="_2">目次</h2>
+<ul>
+<li><a href="#プロジェクトの初期化">プロジェクトの初期化</a></li>
+<li><a href="#ワークフローの基本">ワークフローの基本</a></li>
+<li><a href="#ステップの依存関係">ステップの依存関係</a></li>
+<li><a href="#コネクタを使う">コネクタを使う</a></li>
+<li><a href="#スケジュール実行">スケジュール実行</a></li>
+<li><a href="#ダッシュボードで監視する">ダッシュボードで監視する</a></li>
+</ul>
+<hr />
+<h2 id="_3">プロジェクトの初期化</h2>
+<pre class="highlight"><code class="language-bash">arcflow init my-project
+cd my-project</code></pre>
+<p>以下のディレクトリ構造が生成されます:</p>
+<pre class="highlight"><code>my-project/
+├── arcflow.config.yml    # プロジェクト設定
+├── workflows/
+│   └── hello.yml         # サンプルワークフロー
+├── plugins/              # カスタムプラグイン
+└── .arcflow/
+    └── secrets.enc       # 暗号化されたシークレット</code></pre>
+<h2 id="_4">ワークフローの基本</h2>
+<p>ワークフローは YAML で定義します。各ワークフローは 1 つ以上の<strong>ステップ</strong>で構成されます。</p>
+<pre class="highlight"><code class="language-yaml"># workflows/build-and-test.yml
+name: build-and-test
+description: アプリのビルドとテストを実行する
+
+env:
+  NODE_ENV: test
+
+steps:
+  - id: install
+    run: npm ci
+
+  - id: lint
+    run: npm run lint
+    depends_on: [install]
+
+  - id: test
+    run: npm test
+    depends_on: [install]
+    retry:
+      max_attempts: 3
+      delay: 5s
+
+  - id: build
+    run: npm run build
+    depends_on: [lint, test]</code></pre>
+<h3 id="_5">ステップの主要プロパティ</h3>
+<table>
+<thead>
+<tr>
+<th>プロパティ</th>
+<th>型</th>
+<th>必須</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td><strong>Yes</strong></td>
+<td>ステップの一意な識別子</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td><code>string</code></td>
+<td><strong>Yes</strong></td>
+<td>実行するコマンド</td>
+</tr>
+<tr>
+<td><code>depends_on</code></td>
+<td><code>string[]</code></td>
+<td>No</td>
+<td>依存する先行ステップの ID</td>
+</tr>
+<tr>
+<td><code>retry</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>リトライ戦略</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>duration</code></td>
+<td>No</td>
+<td>タイムアウト (デフォルト: <code>30m</code>)</td>
+</tr>
+<tr>
+<td><code>condition</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>実行条件の式</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td><code>map</code></td>
+<td>No</td>
+<td>ステップ固有の環境変数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">ステップの依存関係</h2>
+<p>ArcFlow は依存関係を DAG (有向非巡回グラフ) として解決し、可能な限り並列実行します。</p>
+<p>上記の <code>build-and-test</code> ワークフローの実行フローは次のようになります:</p>
+<pre class="mermaid">
+graph TD
+    A[install] --> B[lint]
+    A --> C[test]
+    B --> D[build]
+    C --> D
+
+    style A fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style B fill:#0984e3,stroke:#0984e3,color:#fff
+    style C fill:#0984e3,stroke:#0984e3,color:#fff
+    style D fill:#00B894,stroke:#00B894,color:#fff
+</pre>
+
+<blockquote>
+<p><code>lint</code> と <code>test</code> は <code>install</code> 完了後に<strong>並列で</strong>実行されます。<code>build</code> は両方の完了を待ちます。</p>
+</blockquote>
+<h2 id="_7">コネクタを使う</h2>
+<p>コネクタを使うと、外部サービスとの連携をステップ内で簡潔に記述できます。</p>
+<pre class="highlight"><code class="language-yaml"># workflows/data-pipeline.yml
+name: data-pipeline
+description: 日次のデータパイプライン
+
+connections:
+  - id: warehouse
+    type: postgresql
+    config:
+      host: ${secrets.DB_HOST}
+      port: 5432
+      database: analytics
+
+  - id: notify
+    type: slack
+    config:
+      webhook_url: ${secrets.SLACK_WEBHOOK}
+
+steps:
+  - id: extract
+    connector: warehouse
+    action: query
+    params:
+      sql: |
+        SELECT * FROM events
+        WHERE created_at &gt;= CURRENT_DATE - INTERVAL '1 day'
+      output: /tmp/events.csv
+
+  - id: transform
+    run: python scripts/transform.py /tmp/events.csv
+    depends_on: [extract]
+
+  - id: load
+    connector: warehouse
+    action: execute
+    params:
+      sql_file: sql/upsert_daily_summary.sql
+    depends_on: [transform]
+
+  - id: report
+    connector: notify
+    action: send
+    params:
+      channel: "#data-team"
+      message: "日次パイプライン完了: ${steps.load.duration}"
+    depends_on: [load]</code></pre>
+<h3 id="_8">データパイプラインの流れ</h3>
+<pre class="mermaid">
+flowchart LR
+    subgraph Sources["データソース"]
+        PG[(PostgreSQL)]
+    end
+    subgraph ArcFlow
+        E["extract"]
+        T["transform"]
+        L["load"]
+    end
+    subgraph Notify["通知"]
+        SL[Slack]
+    end
+
+    PG --> E --> T --> L --> SL
+    L --> PG
+
+    style E fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style T fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style L fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style PG fill:#0984e3,stroke:#0984e3,color:#fff
+    style SL fill:#00B894,stroke:#00B894,color:#fff
+</pre>
+
+<details>
+<summary>利用可能なコネクタ一覧</summary>
+
+| コネクタ | タイプ | 対応アクション |
+|---|---|---|
+| PostgreSQL | `postgresql` | `query`, `execute` |
+| MySQL | `mysql` | `query`, `execute` |
+| Redis | `redis` | `get`, `set`, `publish` |
+| Amazon S3 | `s3` | `upload`, `download`, `list` |
+| Slack | `slack` | `send` |
+| GitHub | `github` | `create_issue`, `comment`, `trigger_workflow` |
+| HTTP | `http` | `request` |
+| SMTP | `smtp` | `send_email` |
+
+</details>
+
+<h2 id="_9">スケジュール実行</h2>
+<p><code>schedule</code> フィールドで cron 式を指定すると、定期実行が有効になります。</p>
+<pre class="highlight"><code class="language-yaml">name: nightly-backup
+schedule: "0 2 * * *"   # 毎日 AM 2:00 (UTC)
+
+steps:
+  - id: dump
+    run: pg_dump $DATABASE_URL &gt; /backups/$(date +%Y%m%d).sql
+
+  - id: upload
+    connector: s3
+    action: upload
+    params:
+      bucket: my-backups
+      key: "db/$(date +%Y%m%d).sql"
+      file: "/backups/$(date +%Y%m%d).sql"
+    depends_on: [dump]</code></pre>
+<p>スケジュール管理コマンド:</p>
+<pre class="highlight"><code class="language-bash"># スケジュール一覧
+arcflow schedule list
+
+# 手動でトリガー
+arcflow run nightly-backup
+
+# 一時停止
+arcflow schedule pause nightly-backup
+
+# 再開
+arcflow schedule resume nightly-backup</code></pre>
+<div class="alert alert-info"><span class="alert-title">ℹ️ Note</span>
+
+スケジュール実行には `arcflow server` が稼働している必要があります。
+</div>
+
+<h2 id="_10">ダッシュボードで監視する</h2>
+<p>Web ダッシュボードを起動して、ワークフローの実行状況をリアルタイムに監視できます。</p>
+<pre class="highlight"><code class="language-bash"># サーバーとダッシュボードを起動
+arcflow server start
+
+# ブラウザで開く (デフォルト: http://localhost:3200)
+arcflow dashboard</code></pre>
+<p>ダッシュボードでできること:</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> ワークフロー実行のリアルタイムログ表示</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> 実行履歴とパフォーマンスの可視化</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> ステップごとの所要時間分析</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> 失敗時の詳細なエラーログ</li>
+<li class="task-list-item"><input type="checkbox" disabled/> アラートルールの設定 <em>(v2.5 で対応予定)</em></li>
+<li class="task-list-item"><input type="checkbox" disabled/> チームでの共有ダッシュボード <em>(v3.0 で対応予定)</em></li>
+</ul>
+</section>
+<hr>
+<section id="configuration">
+<h1 id="_1">設定リファレンス</h1>
+<h2 id="_2">目次</h2>
+<ul>
+<li><a href="#設定ファイルの概要">設定ファイルの概要</a></li>
+<li><a href="#グローバル設定">グローバル設定</a></li>
+<li><a href="#サーバー設定">サーバー設定</a></li>
+<li><a href="#ログ設定">ログ設定</a></li>
+<li><a href="#シークレット管理">シークレット管理</a></li>
+<li><a href="#環境変数によるオーバーライド">環境変数によるオーバーライド</a></li>
+<li><a href="#設定の優先順位">設定の優先順位</a></li>
+</ul>
+<hr />
+<h2 id="_3">設定ファイルの概要</h2>
+<p>ArcFlow は <code>arcflow.config.yml</code> を設定ファイルとして使用します。<code>arcflow init</code> で生成されるデフォルト設定:</p>
+<pre class="highlight"><code class="language-yaml"># arcflow.config.yml
+project:
+  name: my-project
+  version: "1.0"
+
+server:
+  host: 0.0.0.0
+  port: 3200
+
+engine:
+  max_parallel: 4
+  default_timeout: 30m
+
+log:
+  level: info
+  format: text
+
+secrets:
+  provider: file
+  path: .arcflow/secrets.enc</code></pre>
+<h2 id="_4">グローバル設定</h2>
+<h3 id="project"><code>project</code></h3>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>ディレクトリ名</td>
+<td>プロジェクト名</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>string</code></td>
+<td><code>"1.0"</code></td>
+<td>設定ファイルのバージョン</td>
+</tr>
+</tbody>
+</table>
+<h3 id="engine"><code>engine</code></h3>
+<p>ワークフロー実行エンジンの設定です。</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_parallel</code></td>
+<td><code>int</code></td>
+<td><code>4</code></td>
+<td>同時実行する最大ステップ数</td>
+</tr>
+<tr>
+<td><code>default_timeout</code></td>
+<td><code>duration</code></td>
+<td><code>30m</code></td>
+<td>ステップのデフォルトタイムアウト</td>
+</tr>
+<tr>
+<td><code>retry_policy</code></td>
+<td><code>object</code></td>
+<td><em>(下記参照)</em></td>
+<td>デフォルトのリトライポリシー</td>
+</tr>
+<tr>
+<td><code>artifact_dir</code></td>
+<td><code>string</code></td>
+<td><code>.arcflow/artifacts</code></td>
+<td>成果物の保存先</td>
+</tr>
+<tr>
+<td><code>temp_dir</code></td>
+<td><code>string</code></td>
+<td><code>/tmp/arcflow</code></td>
+<td>一時ファイルの保存先</td>
+</tr>
+</tbody>
+</table>
+<h4 id="engineretry_policy"><code>engine.retry_policy</code></h4>
+<pre class="highlight"><code class="language-yaml">engine:
+  retry_policy:
+    max_attempts: 3
+    delay: 10s
+    backoff: exponential   # linear | exponential | fixed
+    max_delay: 5m</code></pre>
+<pre class="mermaid">
+sequenceDiagram
+    participant E as Engine
+    participant S as Step
+
+    E->>S: 実行 (1回目)
+    S--xE: 失敗
+    Note over E: 10s 待機
+    E->>S: リトライ (2回目)
+    S--xE: 失敗
+    Note over E: 20s 待機 (exponential)
+    E->>S: リトライ (3回目)
+    S-->>E: 成功 ✓
+</pre>
+
+<h2 id="_5">サーバー設定</h2>
+<h3 id="server"><code>server</code></h3>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host</code></td>
+<td><code>string</code></td>
+<td><code>0.0.0.0</code></td>
+<td>バインドするホスト</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td><code>int</code></td>
+<td><code>3200</code></td>
+<td>リッスンポート</td>
+</tr>
+<tr>
+<td><code>cors_origins</code></td>
+<td><code>string[]</code></td>
+<td><code>["*"]</code></td>
+<td>CORS 許可オリジン</td>
+</tr>
+<tr>
+<td><code>tls.enabled</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>TLS を有効化</td>
+</tr>
+<tr>
+<td><code>tls.cert_file</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>証明書ファイルパス</td>
+</tr>
+<tr>
+<td><code>tls.key_file</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>秘密鍵ファイルパス</td>
+</tr>
+<tr>
+<td><code>auth.enabled</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>API 認証を有効化</td>
+</tr>
+<tr>
+<td><code>auth.token</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>Bearer トークン</td>
+</tr>
+</tbody>
+</table>
+<div class="alert alert-warning"><span class="alert-title">⚠️ Warning</span>
+
+本番環境では `cors_origins` を明示的に指定し、`auth.enabled: true` を設定してください。
+</div>
+
+<h3 id="_6">本番環境向け設定例</h3>
+<pre class="highlight"><code class="language-yaml">server:
+  host: 0.0.0.0
+  port: 443
+  cors_origins:
+    - "https://dashboard.example.com"
+  tls:
+    enabled: true
+    cert_file: /etc/ssl/arcflow/cert.pem
+    key_file: /etc/ssl/arcflow/key.pem
+  auth:
+    enabled: true
+    token: ${secrets.API_TOKEN}</code></pre>
+<h2 id="_7">ログ設定</h2>
+<h3 id="log"><code>log</code></h3>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level</code></td>
+<td><code>string</code></td>
+<td><code>info</code></td>
+<td>ログレベル (<code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>)</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>string</code></td>
+<td><code>text</code></td>
+<td>出力形式 (<code>text</code>, <code>json</code>)</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>ログファイルパス (省略時は標準出力)</td>
+</tr>
+<tr>
+<td><code>max_size</code></td>
+<td><code>string</code></td>
+<td><code>100MB</code></td>
+<td>ログローテーションのサイズ上限</td>
+</tr>
+<tr>
+<td><code>max_age</code></td>
+<td><code>duration</code></td>
+<td><code>30d</code></td>
+<td>ログの保持期間</td>
+</tr>
+</tbody>
+</table>
+<p>ログレベルの対応:</p>
+<pre class="mermaid">
+graph LR
+    D["debug"] --> I["info"] --> W["warn"] --> E["error"]
+
+    style D fill:#636e72,stroke:#636e72,color:#fff
+    style I fill:#0984e3,stroke:#0984e3,color:#fff
+    style W fill:#d29922,stroke:#d29922,color:#fff
+    style E fill:#e74c3c,stroke:#e74c3c,color:#fff
+</pre>
+
+<blockquote>
+<p><code>info</code> を指定した場合、<code>info</code>, <code>warn</code>, <code>error</code> が出力されます。</p>
+</blockquote>
+<h2 id="_8">シークレット管理</h2>
+<p>ArcFlow は設定値やワークフロー内で <code>${secrets.KEY_NAME}</code> 構文を使って機密情報を参照できます。</p>
+<h3 id="_9">プロバイダ</h3>
+<table>
+<thead>
+<tr>
+<th>プロバイダ</th>
+<th><code>secrets.provider</code></th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ファイル (デフォルト)</td>
+<td><code>file</code></td>
+<td>ローカルの暗号化ファイルに保存</td>
+</tr>
+<tr>
+<td>環境変数</td>
+<td><code>env</code></td>
+<td><code>ARCFLOW_SECRET_*</code> 環境変数から取得</td>
+</tr>
+<tr>
+<td>AWS Secrets Manager</td>
+<td><code>aws_sm</code></td>
+<td>AWS Secrets Manager を使用</td>
+</tr>
+<tr>
+<td>HashiCorp Vault</td>
+<td><code>vault</code></td>
+<td>Vault サーバーから取得</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_10">ファイルプロバイダの使い方</h4>
+<pre class="highlight"><code class="language-bash"># シークレットを追加
+arcflow secret set DB_HOST "db.example.com"
+
+# シークレットを確認 (値はマスクされます)
+arcflow secret list</code></pre>
+<pre class="highlight"><code>NAME            SET AT                  SOURCE
+DB_HOST         2026-02-15 10:30:00     file
+SLACK_WEBHOOK   2026-02-14 09:00:00     file
+API_TOKEN       2026-02-10 14:22:00     env</code></pre>
+<div class="alert alert-caution"><span class="alert-title">🔴 Caution</span>
+
+`.arcflow/secrets.enc` を Git リポジトリにコミットしないでください。`arcflow init` は自動で `.gitignore` に追加しますが、念のため確認してください。
+</div>
+
+<h2 id="_11">環境変数によるオーバーライド</h2>
+<p>すべての設定は <code>ARCFLOW_</code> プレフィックス付きの環境変数でオーバーライドできます。ネストされたキーはアンダースコアで区切ります。</p>
+<table>
+<thead>
+<tr>
+<th>設定キー</th>
+<th>環境変数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.port</code></td>
+<td><code>ARCFLOW_SERVER_PORT</code></td>
+</tr>
+<tr>
+<td><code>engine.max_parallel</code></td>
+<td><code>ARCFLOW_ENGINE_MAX_PARALLEL</code></td>
+</tr>
+<tr>
+<td><code>log.level</code></td>
+<td><code>ARCFLOW_LOG_LEVEL</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code class="language-bash"># 例: ログレベルを debug に変更して実行
+ARCFLOW_LOG_LEVEL=debug arcflow run my-workflow</code></pre>
+<h2 id="_12">設定の優先順位</h2>
+<p>設定値は以下の優先順位で解決されます (上位が優先):</p>
+<pre class="mermaid">
+graph TD
+    A["1. コマンドラインフラグ"] --> B["2. 環境変数"]
+    B --> C["3. プロジェクト設定ファイル<br/>arcflow.config.yml"]
+    C --> D["4. ユーザー設定<br/>~/.arcflow/config.yml"]
+    D --> E["5. デフォルト値"]
+
+    style A fill:#e74c3c,stroke:#e74c3c,color:#fff
+    style B fill:#d29922,stroke:#d29922,color:#fff
+    style C fill:#0984e3,stroke:#0984e3,color:#fff
+    style D fill:#6C5CE7,stroke:#6C5CE7,color:#fff
+    style E fill:#636e72,stroke:#636e72,color:#fff
+</pre>
+</section>
+<hr>
+<section id="api-reference">
+<h1 id="api">API リファレンス</h1>
+<h2 id="_1">目次</h2>
+<ul>
+<li><a href="#概要">概要</a></li>
+<li><a href="#認証">認証</a></li>
+<li><a href="#エンドポイント一覧">エンドポイント一覧</a></li>
+<li><a href="#workflows">Workflows</a></li>
+<li><a href="#runs">Runs</a></li>
+<li><a href="#schedules">Schedules</a></li>
+<li><a href="#health">Health</a></li>
+<li><a href="#エラーレスポンス">エラーレスポンス</a></li>
+<li><a href="#ページネーション">ページネーション</a></li>
+</ul>
+<hr />
+<h2 id="_2">概要</h2>
+<p>ArcFlow Server は REST API を提供します。デフォルトのベース URL:</p>
+<pre class="highlight"><code>http://localhost:3200/api/v1</code></pre>
+<p>すべてのリクエスト・レスポンスは <code>application/json</code> 形式です。</p>
+<h3 id="_3">リクエストフロー</h3>
+<pre class="mermaid">
+sequenceDiagram
+    participant C as Client
+    participant A as API Server
+    participant S as Scheduler
+    participant E as Engine
+
+    C->>A: POST /api/v1/runs
+    A->>A: 認証チェック
+    A->>S: ワークフローをキューに追加
+    S-->>A: run_id を返却
+    A-->>C: 202 Accepted { run_id }
+    S->>E: 実行開始
+    C->>A: GET /api/v1/runs/{run_id}
+    A-->>C: 200 OK { status: "running" }
+    E-->>S: 実行完了
+    C->>A: GET /api/v1/runs/{run_id}
+    A-->>C: 200 OK { status: "completed" }
+</pre>
+
+<h2 id="_4">認証</h2>
+<p>認証が有効な場合、すべてのリクエストに <code>Authorization</code> ヘッダーが必要です。</p>
+<pre class="highlight"><code class="language-bash">curl -H "Authorization: Bearer &lt;your-token&gt;" \
+  http://localhost:3200/api/v1/workflows</code></pre>
+<table>
+<thead>
+<tr>
+<th>ヘッダー</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Authorization</code></td>
+<td><code>Bearer &lt;token&gt;</code></td>
+</tr>
+<tr>
+<td><code>Content-Type</code></td>
+<td><code>application/json</code></td>
+</tr>
+</tbody>
+</table>
+<div class="alert alert-info"><span class="alert-title">ℹ️ Note</span>
+
+トークンは `arcflow.config.yml` の `server.auth.token` で設定します。詳しくは [設定リファレンス](configuration.md#サーバー設定) を参照してください。
+</div>
+
+<h2 id="_5">エンドポイント一覧</h2>
+<h3 id="workflows">Workflows</h3>
+<h4 id="get-apiv1workflows"><code>GET /api/v1/workflows</code></h4>
+<p>登録済みワークフローの一覧を取得します。</p>
+<p><strong>レスポンス例:</strong></p>
+<pre class="highlight"><code class="language-json">{
+  "data": [
+    {
+      "name": "build-and-test",
+      "description": "アプリのビルドとテストを実行する",
+      "steps_count": 4,
+      "last_run": "2026-02-27T10:30:00Z",
+      "schedule": null
+    },
+    {
+      "name": "nightly-backup",
+      "description": "日次のデータベースバックアップ",
+      "steps_count": 2,
+      "last_run": "2026-02-27T02:00:00Z",
+      "schedule": "0 2 * * *"
+    }
+  ],
+  "total": 2
+}</code></pre>
+<hr />
+<h4 id="get-apiv1workflowsname"><code>GET /api/v1/workflows/{name}</code></h4>
+<p>指定したワークフローの詳細を取得します。</p>
+<p><strong>パスパラメータ:</strong></p>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>ワークフロー名</td>
+</tr>
+</tbody>
+</table>
+<p><strong>レスポンス例:</strong></p>
+<pre class="highlight"><code class="language-json">{
+  "name": "build-and-test",
+  "description": "アプリのビルドとテストを実行する",
+  "steps": [
+    {
+      "id": "install",
+      "run": "npm ci",
+      "depends_on": []
+    },
+    {
+      "id": "lint",
+      "run": "npm run lint",
+      "depends_on": ["install"]
+    },
+    {
+      "id": "test",
+      "run": "npm test",
+      "depends_on": ["install"],
+      "retry": { "max_attempts": 3, "delay": "5s" }
+    },
+    {
+      "id": "build",
+      "run": "npm run build",
+      "depends_on": ["lint", "test"]
+    }
+  ],
+  "connections": [],
+  "env": { "NODE_ENV": "test" }
+}</code></pre>
+<hr />
+<h3 id="runs">Runs</h3>
+<h4 id="post-apiv1runs"><code>POST /api/v1/runs</code></h4>
+<p>ワークフローの実行をトリガーします。</p>
+<p><strong>リクエストボディ:</strong></p>
+<pre class="highlight"><code class="language-json">{
+  "workflow": "build-and-test",
+  "params": {
+    "branch": "feature/new-ui"
+  }
+}</code></pre>
+<table>
+<thead>
+<tr>
+<th>フィールド</th>
+<th>型</th>
+<th>必須</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workflow</code></td>
+<td><code>string</code></td>
+<td><strong>Yes</strong></td>
+<td>ワークフロー名</td>
+</tr>
+<tr>
+<td><code>params</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>ワークフローに渡すパラメータ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>レスポンス:</strong> <code>202 Accepted</code></p>
+<pre class="highlight"><code class="language-json">{
+  "run_id": "run_a1b2c3d4",
+  "workflow": "build-and-test",
+  "status": "queued",
+  "created_at": "2026-02-27T12:00:00Z"
+}</code></pre>
+<hr />
+<h4 id="get-apiv1runsrun_id"><code>GET /api/v1/runs/{run_id}</code></h4>
+<p>実行の詳細とステータスを取得します。</p>
+<p><strong>ステータスの遷移:</strong></p>
+<pre class="mermaid">
+stateDiagram-v2
+    [*] --> queued
+    queued --> running
+    running --> completed
+    running --> failed
+    running --> cancelled
+    failed --> queued : リトライ
+    completed --> [*]
+    failed --> [*]
+    cancelled --> [*]
+</pre>
+
+<p><strong>レスポンス例:</strong></p>
+<pre class="highlight"><code class="language-json">{
+  "run_id": "run_a1b2c3d4",
+  "workflow": "build-and-test",
+  "status": "completed",
+  "created_at": "2026-02-27T12:00:00Z",
+  "started_at": "2026-02-27T12:00:01Z",
+  "finished_at": "2026-02-27T12:04:24Z",
+  "duration": "4m23s",
+  "steps": [
+    { "id": "install", "status": "completed", "duration": "45s" },
+    { "id": "lint",    "status": "completed", "duration": "12s" },
+    { "id": "test",    "status": "completed", "duration": "3m10s" },
+    { "id": "build",   "status": "completed", "duration": "16s" }
+  ]
+}</code></pre>
+<hr />
+<h4 id="get-apiv1runs"><code>GET /api/v1/runs</code></h4>
+<p>実行履歴を取得します。</p>
+<p><strong>クエリパラメータ:</strong></p>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workflow</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>ワークフロー名でフィルタ</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>ステータスでフィルタ</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td><code>int</code></td>
+<td><code>20</code></td>
+<td>取得件数 (最大 100)</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>オフセット</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="post-apiv1runsrun_idcancel"><code>POST /api/v1/runs/{run_id}/cancel</code></h4>
+<p>実行中のワークフローをキャンセルします。</p>
+<p><strong>レスポンス:</strong> <code>200 OK</code></p>
+<pre class="highlight"><code class="language-json">{
+  "run_id": "run_a1b2c3d4",
+  "status": "cancelled"
+}</code></pre>
+<hr />
+<h3 id="schedules">Schedules</h3>
+<h4 id="get-apiv1schedules"><code>GET /api/v1/schedules</code></h4>
+<p>スケジュールの一覧を取得します。</p>
+<p><strong>レスポンス例:</strong></p>
+<pre class="highlight"><code class="language-json">{
+  "data": [
+    {
+      "workflow": "nightly-backup",
+      "cron": "0 2 * * *",
+      "enabled": true,
+      "next_run": "2026-02-28T02:00:00Z",
+      "last_run": "2026-02-27T02:00:00Z"
+    }
+  ],
+  "total": 1
+}</code></pre>
+<hr />
+<h4 id="patch-apiv1schedulesworkflow"><code>PATCH /api/v1/schedules/{workflow}</code></h4>
+<p>スケジュールを更新します。</p>
+<p><strong>リクエストボディ:</strong></p>
+<pre class="highlight"><code class="language-json">{
+  "enabled": false
+}</code></pre>
+<hr />
+<h3 id="health">Health</h3>
+<h4 id="get-apiv1health"><code>GET /api/v1/health</code></h4>
+<p>サーバーのヘルスチェック。認証不要。</p>
+<p><strong>レスポンス:</strong> <code>200 OK</code></p>
+<pre class="highlight"><code class="language-json">{
+  "status": "healthy",
+  "version": "2.4.0",
+  "uptime": "3d 12h 45m",
+  "checks": {
+    "database": "ok",
+    "queue": "ok",
+    "disk_space": "ok"
+  }
+}</code></pre>
+<h2 id="_6">エラーレスポンス</h2>
+<p>すべてのエラーは統一されたフォーマットで返されます。</p>
+<pre class="highlight"><code class="language-json">{
+  "error": {
+    "code": "WORKFLOW_NOT_FOUND",
+    "message": "Workflow 'unknown-flow' does not exist",
+    "details": null
+  }
+}</code></pre>
+<h3 id="http">HTTP ステータスコード</h3>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>200</code></td>
+<td>成功</td>
+</tr>
+<tr>
+<td><code>202</code></td>
+<td>受理済み (非同期処理を開始)</td>
+</tr>
+<tr>
+<td><code>400</code></td>
+<td>リクエスト不正</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td>認証エラー</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>リソースが見つからない</td>
+</tr>
+<tr>
+<td><code>409</code></td>
+<td>競合 (例: 同名ワークフローの重複実行)</td>
+</tr>
+<tr>
+<td><code>429</code></td>
+<td>レート制限超過</td>
+</tr>
+<tr>
+<td><code>500</code></td>
+<td>サーバー内部エラー</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">ページネーション</h2>
+<p>一覧系の API は <code>limit</code> / <code>offset</code> パラメータでページネーションできます。</p>
+<pre class="highlight"><code class="language-bash"># 21件目から10件取得
+curl "http://localhost:3200/api/v1/runs?offset=20&amp;limit=10"</code></pre>
+<p>レスポンスの <code>total</code> フィールドで全件数を確認できます。</p>
+</section>
+<hr>
+<section id="faq">
+<h1 id="faq">よくある質問 (FAQ)</h1>
+<h2 id="_1">目次</h2>
+<ul>
+<li><a href="#一般的な質問">一般的な質問</a></li>
+<li><a href="#インストールセットアップ">インストール・セットアップ</a></li>
+<li><a href="#ワークフロー定義">ワークフロー定義</a></li>
+<li><a href="#実行パフォーマンス">実行・パフォーマンス</a></li>
+<li><a href="#トラブルシューティング">トラブルシューティング</a></li>
+</ul>
+<hr />
+<h2 id="_2">一般的な質問</h2>
+<h3 id="arcflow">ArcFlow は無料ですか?</h3>
+<p>はい。ArcFlow は Apache License 2.0 のオープンソースソフトウェアです。個人利用・商用利用ともに無料でお使いいただけます。</p>
+<h3 id="cicd-github-actions-jenkins">CI/CD ツール (GitHub Actions, Jenkins 等) との違いは?</h3>
+<p>ArcFlow はデプロイパイプラインに限らず、<strong>あらゆるワークフロー</strong>を対象としています。</p>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>CI/CD ツール</th>
+<th>ArcFlow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主な用途</td>
+<td>ビルド・テスト・デプロイ</td>
+<td>汎用ワークフロー自動化</td>
+</tr>
+<tr>
+<td>トリガー</td>
+<td>Git イベント</td>
+<td>スケジュール, API, CLI, Git イベント</td>
+</tr>
+<tr>
+<td>データ連携</td>
+<td>プラグイン依存</td>
+<td>40+ ビルトインコネクタ</td>
+</tr>
+<tr>
+<td>実行環境</td>
+<td>クラウド / セルフホスト</td>
+<td>ローカル / セルフホスト</td>
+</tr>
+<tr>
+<td>学習コスト</td>
+<td>中〜高</td>
+<td>低 (YAML + CLI)</td>
+</tr>
+</tbody>
+</table>
+<div class="alert alert-tip"><span class="alert-title">💡 Tip</span>
+
+ArcFlow は CI/CD ツールの**置き換え**ではなく**補完**として使うこともできます。GitHub Actions から `arcflow run` を呼び出す構成も一般的です。
+</div>
+
+<h3 id="_3">どんなユースケースに向いていますか?</h3>
+<details>
+<summary>代表的なユースケース</summary>
+
+- **データパイプライン** — ETL/ELT の定義・スケジュール実行
+- **定期バッチ処理** — 日次レポート生成、バックアップ、クリーンアップ
+- **デプロイ自動化** — マルチステージデプロイ、ロールバック
+- **監視・アラート** — ヘルスチェック、異常検知、通知
+- **開発ワークフロー** — テスト実行、リリースノート生成、DB マイグレーション
+
+</details>
+
+<hr />
+<h2 id="_4">インストール・セットアップ</h2>
+<h3 id="brew-install"><code>brew install</code> が失敗します</h3>
+<p>tap が追加されていることを確認してください:</p>
+<pre class="highlight"><code class="language-bash">brew tap arcflow/tap
+brew install arcflow</code></pre>
+<p>Homebrew 自体のアップデートも試してみてください:</p>
+<pre class="highlight"><code class="language-bash">brew update
+brew install arcflow</code></pre>
+<h3 id="windows">Windows で使えますか?</h3>
+<p>WSL2 (Windows Subsystem for Linux) 環境での利用をサポートしています。ネイティブ Windows 環境では Docker 経由でご利用ください。</p>
+<pre class="highlight"><code class="language-bash"># WSL2 内で
+brew install arcflow/tap/arcflow
+
+# または Docker Desktop 経由
+docker pull ghcr.io/arcflow/arcflow:latest</code></pre>
+<h3 id="arcflow-doctor-nodejs"><code>arcflow doctor</code> で Node.js の警告が出ます</h3>
+<p>ArcFlow CLI は Node.js v18 以上を必要とします。バージョンを確認してください:</p>
+<pre class="highlight"><code class="language-bash">node --version</code></pre>
+<div class="alert alert-tip"><span class="alert-title">💡 Tip</span>
+
+[nvm](https://github.com/nvm-sh/nvm) を使って複数の Node.js バージョンを管理するのがおすすめです。
+</div>
+
+<hr />
+<h2 id="_5">ワークフロー定義</h2>
+<h3 id="_6">ステップ間で値を受け渡すには?</h3>
+<p><code>outputs</code> と <code>${steps.&lt;id&gt;.outputs.&lt;key&gt;}</code> 構文を使います。</p>
+<pre class="highlight"><code class="language-yaml">steps:
+  - id: generate
+    run: echo "value=hello" &gt;&gt; $ARCFLOW_OUTPUT
+
+  - id: consume
+    run: echo "Received ${steps.generate.outputs.value}"
+    depends_on: [generate]</code></pre>
+<h3 id="_7">条件付きでステップをスキップするには?</h3>
+<p><code>condition</code> フィールドで式を指定します:</p>
+<pre class="highlight"><code class="language-yaml">steps:
+  - id: deploy
+    run: ./deploy.sh
+    condition: ${params.env} == "production"
+
+  - id: notify-prod
+    connector: slack
+    action: send
+    params:
+      message: "本番デプロイ完了"
+    depends_on: [deploy]
+    condition: ${steps.deploy.status} == "completed"</code></pre>
+<h3 id="_8">並列度を制限するには?</h3>
+<p>グローバル設定と個別ステップの両方で制御できます:</p>
+<pre class="highlight"><code class="language-yaml"># arcflow.config.yml でグローバルに設定
+engine:
+  max_parallel: 2
+
+# 個別のワークフローで設定
+name: heavy-workflow
+max_parallel: 1    # このワークフロー内では直列実行</code></pre>
+<hr />
+<h2 id="_9">実行・パフォーマンス</h2>
+<h3 id="_10">ワークフローのタイムアウトを変更するには?</h3>
+<p>3 つのレベルで設定できます:</p>
+<pre class="highlight"><code>ステップレベル &gt; ワークフローレベル &gt; グローバル設定</code></pre>
+<pre class="highlight"><code class="language-yaml"># ワークフローレベル
+name: long-running
+timeout: 2h
+
+steps:
+  - id: quick-step
+    run: echo "done"
+    timeout: 10s        # ステップレベル (このステップだけ 10s)
+
+  - id: slow-step
+    run: ./heavy-task.sh
+    # timeout 未指定 → ワークフローレベルの 2h が適用</code></pre>
+<h3 id="_11">実行ログを確認するには?</h3>
+<pre class="highlight"><code class="language-bash"># 最新の実行ログ
+arcflow logs
+
+# 特定の実行
+arcflow logs run_a1b2c3d4
+
+# リアルタイムで追跡
+arcflow logs -f
+
+# 特定のステップだけ
+arcflow logs run_a1b2c3d4 --step transform</code></pre>
+<hr />
+<h2 id="_12">トラブルシューティング</h2>
+<h3 id="error-econnrefused"><code>Error: ECONNREFUSED</code> が表示される</h3>
+<p>サーバーが起動していません。CLI 単体での実行には問題ありませんが、ダッシュボードやスケジュール実行にはサーバーが必要です。</p>
+<pre class="highlight"><code class="language-bash">arcflow server start</code></pre>
+<h3 id="error-circular-dependency-detected"><code>Error: Circular dependency detected</code></h3>
+<p>ワークフローのステップ間に循環参照があります。<code>depends_on</code> の定義を見直してください。</p>
+<pre class="mermaid">
+graph LR
+    A --> B --> C --> A
+
+    style A fill:#e74c3c,stroke:#e74c3c,color:#fff
+    style B fill:#e74c3c,stroke:#e74c3c,color:#fff
+    style C fill:#e74c3c,stroke:#e74c3c,color:#fff
+</pre>
+
+<blockquote>
+<p>上のような循環は許可されていません。依存関係が DAG (有向非巡回グラフ) になるように修正してください。</p>
+</blockquote>
+<h3 id="error-secret-xxx-not-found"><code>Error: Secret 'XXX' not found</code></h3>
+<p>シークレットが登録されていません:</p>
+<pre class="highlight"><code class="language-bash"># 登録済みのシークレットを確認
+arcflow secret list
+
+# 新しいシークレットを追加
+arcflow secret set XXX "your-value"</code></pre>
+<h3 id="stuck">ステップが <code>stuck</code> 状態になる</h3>
+<p>まれに実行中のステップがハングすることがあります。以下の手順で対処してください:</p>
+<ol>
+<li>
+<p>実行をキャンセル:
+   <pre class="highlight"><code class="language-bash">arcflow cancel run_a1b2c3d4</code></pre></p>
+</li>
+<li>
+<p>原因を調査:
+   <pre class="highlight"><code class="language-bash">arcflow logs run_a1b2c3d4 --step &lt;stuck-step-id&gt;</code></pre></p>
+</li>
+<li>
+<p>必要に応じてタイムアウトを設定:
+   <pre class="highlight"><code class="language-yaml">steps:
+  - id: potentially-slow
+    run: ./task.sh
+    timeout: 10m</code></pre></p>
+</li>
+</ol>
+<div class="alert alert-important"><span class="alert-title">📌 Important</span>
+
+問題が繰り返し発生する場合は、`arcflow doctor` を実行してシステム状態を確認し、`ARCFLOW_LOG_LEVEL=debug` でデバッグログを取得してください。
+</div>
+
+<hr />
+<p>解決しない場合は <a href="https://github.com/arcflow/arcflow/issues">GitHub Issues</a> でお気軽にお問い合わせください。</p>
+</section>
+    </main>
+    <footer>
+      <p>ArcFlow Documentation — Built from Markdown sources</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({startOnLoad:true, theme:'dark'});</script>
+    </body>
+    </html>
